@@ -59,6 +59,10 @@ BOOK = {
             "strike_grid": 1.0},
     "QQQ": {"venue": "us", "budget": 9000.0, "step": 1.0,
             "strike_grid": 1.0},
+    "AAPL": {"venue": "us", "budget": 6000.0, "step": 1.0,
+             "strike_grid": 1.0},
+    "NVDA": {"venue": "us", "budget": 6000.0, "step": 1.0,
+             "strike_grid": 1.0},
 }
 
 
@@ -155,10 +159,10 @@ def pick_contract(underlying, direction, spot):
     cfg = BOOK[underlying]
     grid = cfg["strike_grid"]
     if direction > 0:      # long call, strike ~8% below spot
-        strike = math.floor(spot * 0.92 / grid) * grid
+        strike = math.floor(spot * 0.94 / grid) * grid
         kind = "C"
     else:                  # long put, strike ~8% above spot
-        strike = math.ceil(spot * 1.08 / grid) * grid
+        strike = math.ceil(spot * 1.06 / grid) * grid
         kind = "P"
     if cfg["venue"] == "deribit":
         return f"{underlying}_USDC-29JAN27-{int(strike)}-{kind}", strike
@@ -297,8 +301,8 @@ class Desk:
             held = [s for s in positions
                     if s.startswith(underlying + "_")
                     or s.startswith(underlying + "27")]
-            direction = 1 if signal > 0.22 else -1 if signal < -0.22 else 0
-            if direction == 0 and held and abs(signal) > 0.07:
+            direction = 1 if signal > 0.10 else -1 if signal < -0.10 else 0
+            if direction == 0 and held and abs(signal) > 0.04:
                 direction = 1 if "-C" in held[0] or "C0" in held[0] else -1
             log(f"{underlying} spot {spot:.2f} signal {signal:+.3f} "
                 f"direction {direction}")

@@ -13,9 +13,9 @@ on predicted.gg across five NYSE sessions (28/29/30/31 Dec 2026 and
 
 - **Defined risk only.** The desk buys options; it never sells naked.
   Worst case per position is the premium paid, capped per underlying
-  (BTC $15k, SPY $11k, ETH $9k, QQQ $9k of long premium at full
+  (BTC $15k, SPY $11k, ETH $9k, QQQ $9k, AAPL/NVDA $6k each of long premium at full
   conviction, scaled down by signal strength).
-- **Deep in the money, far expiry.** Strikes sit about 8% in the money
+- **Deep in the money, far expiry.** Strikes sit about 6% in the money
   (delta near 0.8) with expiries 22–29 Jan 2027, so the book tracks
   directional drift with modest theta instead of lottery variance that
   gamma = 10 punishes.
