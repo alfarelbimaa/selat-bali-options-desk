@@ -102,7 +102,7 @@ def save_state(state):
 
 def momentum_signal(closes, horizons):
     """Vol-normalised multi-horizon momentum, squashed to (-1, 1)."""
-    if len(closes) < max(horizons) + 2:
+    if len(closes) < max(h for h, _ in horizons) + 2:
         return 0.0
     rets = [math.log(closes[i] / closes[i - 1])
             for i in range(1, len(closes)) if closes[i - 1] > 0]
@@ -234,7 +234,9 @@ class Desk:
     def cycle(self):
         now_utc = datetime.now(timezone.utc)
         now_ny = now_utc.astimezone(NY)
-        split = now_ny.date().isoformat()
+        split = next((d for d in sorted(SPLIT_DAYS)
+                      if d >= now_ny.date().isoformat()),
+                     now_ny.date().isoformat())
         account = api("/v1/account")
         equity = float(account["equity"])
         pos_items = api("/v1/positions").get("items", [])
