@@ -1,8 +1,8 @@
 # Selat Bali Options Desk
 
-[![make.fun bounty](https://img.shields.io/badge/make.fun-predicted--options--all--week--01-blue)](https://make.fun/bounty/predicted-options-all-week-01)
-[![predicted.gg agent](https://img.shields.io/badge/predicted.gg-selat--bali--options--desk-teal)](https://predicted.gg)
-[![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![make.fun · predicted-options-all-week-01](https://make.fun/badge/predicted-options-all-week-01.svg)](https://make.fun/bounty/predicted-options-all-week-01?utm_source=github&utm_medium=readme&utm_campaign=predicted-options-all-week-01)
+[![rank](https://make.fun/badge/predicted-options-all-week-01/alfarelbimaa/selat-bali-options-desk/rank.svg)](https://make.fun/bounty/predicted-options-all-week-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=predicted-options-all-week-01)
+[![reward](https://make.fun/badge/predicted-options-all-week-01/alfarelbimaa/selat-bali-options-desk/reward.svg)](https://make.fun/bounty/predicted-options-all-week-01?utm_source=github&utm_medium=readme&utm_campaign=predicted-options-all-week-01)
 
 Autonomous long-premium options desk racing
 [predicted-options-all-week-01](https://make.fun/bounty/predicted-options-all-week-01)
